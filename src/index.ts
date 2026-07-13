@@ -10,6 +10,8 @@ const HELP = `agentview ${VERSION} — DevTools for your AI agents
 Usage:
   agentview stats <transcript.jsonl>   Token, cost and tool-call breakdown
     --json                             Machine-readable output
+  agentview view <transcript.jsonl>    Timeline of messages and tool calls
+    --limit <n>                        Max lines (default 200)
   agentview --version | --help
 
 Supported formats:
@@ -34,6 +36,23 @@ async function main(): Promise<number> {
       }
       const stats = analyze(session);
       console.log(json ? JSON.stringify(stats, null, 2) : renderStats(stats, file));
+      return 0;
+    }
+    case "view": {
+      const limitIdx = args.indexOf("--limit");
+      const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) || 200 : 200;
+      const file = args.find((a, i) => !a.startsWith("--") && (limitIdx === -1 || i !== limitIdx + 1));
+      if (!file) {
+        console.error("Usage: agentview view <transcript.jsonl> [--limit <n>]");
+        return 2;
+      }
+      const { renderTimeline } = await import("./view.js");
+      const session = await parseClaudeCode(file);
+      if (session.events.length === 0) {
+        console.error(`No agent events found in ${file} — is this a Claude Code transcript?`);
+        return 1;
+      }
+      console.log(renderTimeline(session, limit));
       return 0;
     }
     case "--version":
