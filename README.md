@@ -1,6 +1,6 @@
 # agentxray
 
-[![CI](https://github.com/Mert7Eren/agentxray/actions/workflows/ci.yml/badge.svg)](https://github.com/Mert7Eren/agentxray/actions/workflows/ci.yml)
+[![CI](https://github.com/mertdotdev/agentxray/actions/workflows/ci.yml/badge.svg)](https://github.com/mertdotdev/agentxray/actions/workflows/ci.yml)
 
 **DevTools for your AI agents — find out where your agent burns time, tokens and money.**
 

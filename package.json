@@ -30,10 +30,10 @@
   "author": "Mert Eren Sahin",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mert7Eren/agentxray.git"
+    "url": "git+https://github.com/mertdotdev/agentxray.git"
   },
-  "homepage": "https://github.com/Mert7Eren/agentxray#readme",
-  "bugs": "https://github.com/Mert7Eren/agentxray/issues",
+  "homepage": "https://github.com/mertdotdev/agentxray#readme",
+  "bugs": "https://github.com/mertdotdev/agentxray/issues",
   "devDependencies": {
     "typescript": "^5.6.0",
     "@types/node": "^22.0.0"
