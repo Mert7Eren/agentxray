@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.jsonl
+!src/test/fixtures/*.jsonl
+.DS_Store
