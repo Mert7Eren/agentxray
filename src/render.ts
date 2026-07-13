@@ -32,6 +32,7 @@ export function renderStats(stats: SessionStats, source: string): string {
     `  cache read   ${fmt(t.cacheRead).padStart(12)}`,
     `  cache write  ${fmt(t.cacheWrite).padStart(12)}`,
     `  cache hit    ${(stats.cacheHitRatio * 100).toFixed(1).padStart(11)}%  ${stats.cacheHitRatio > 0.8 ? c.green("(healthy)") : stats.cacheHitRatio > 0.5 ? c.yellow("(ok)") : c.red("(cold — costs add up)")}`,
+    `  ${c.bold("est. cost")}  ${("$" + stats.cost.usd.toFixed(2)).padStart(12)}${stats.cost.unknownModels.length > 0 ? c.dim(`  (excl. unpriced: ${stats.cost.unknownModels.join(", ")})`) : ""}`,
     "",
     c.bold("tools"),
   ];
@@ -47,7 +48,7 @@ export function renderStats(stats: SessionStats, source: string): string {
   if (stats.repeatedCalls.length > 0) {
     lines.push("", c.bold(c.yellow("⚠ repeated calls (possible loops)")));
     for (const r of stats.repeatedCalls.slice(0, 5)) {
-      lines.push(`  ${r.count}× ${r.name}: ${c.dim(r.inputPreview)}`);
+      lines.push(`  ${r.burstCount}× within 10min ${r.name}: ${c.dim(r.inputPreview)}`);
     }
   }
 
