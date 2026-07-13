@@ -5,14 +5,14 @@ import { renderStats } from "./render.js";
 
 const VERSION = "0.1.0";
 
-const HELP = `agentview ${VERSION} — DevTools for your AI agents
+const HELP = `agentxray ${VERSION} — DevTools for your AI agents
 
 Usage:
-  agentview stats <transcript.jsonl>   Token, cost and tool-call breakdown
+  agentxray stats <transcript.jsonl>   Token, cost and tool-call breakdown
     --json                             Machine-readable output
-  agentview view <transcript.jsonl>    Timeline of messages and tool calls
+  agentxray view <transcript.jsonl>    Timeline of messages and tool calls
     --limit <n>                        Max lines (default 200)
-  agentview --version | --help
+  agentxray --version | --help
 
 Supported formats:
   Claude Code session transcripts (~/.claude/projects/**/*.jsonl)
@@ -26,7 +26,7 @@ async function main(): Promise<number> {
       const json = args.includes("--json");
       const file = args.find((a) => !a.startsWith("--"));
       if (!file) {
-        console.error("Usage: agentview stats <transcript.jsonl> [--json]");
+        console.error("Usage: agentxray stats <transcript.jsonl> [--json]");
         return 2;
       }
       const session = await parseClaudeCode(file);
@@ -43,7 +43,7 @@ async function main(): Promise<number> {
       const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) || 200 : 200;
       const file = args.find((a, i) => !a.startsWith("--") && (limitIdx === -1 || i !== limitIdx + 1));
       if (!file) {
-        console.error("Usage: agentview view <transcript.jsonl> [--limit <n>]");
+        console.error("Usage: agentxray view <transcript.jsonl> [--limit <n>]");
         return 2;
       }
       const { renderTimeline } = await import("./view.js");

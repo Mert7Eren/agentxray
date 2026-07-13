@@ -21,7 +21,7 @@ function fmtDuration(ms: number | null): string {
 export function renderStats(stats: SessionStats, source: string): string {
   const t = stats.tokens;
   const lines: string[] = [
-    c.bold(`agentview stats — ${source}`),
+    c.bold(`agentxray stats — ${source}`),
     "",
     `${c.bold("session")}  ${stats.events} events, ${stats.assistantTurns} assistant turns, ${fmtDuration(stats.durationMs)}`,
     `${c.bold("models")}   ${Object.entries(stats.models).map(([m, n]) => `${m} (${n})`).join(", ") || "none"}`,

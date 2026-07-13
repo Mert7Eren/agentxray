@@ -1,10 +1,10 @@
 {
-  "name": "agentview",
+  "name": "agentxray",
   "version": "0.1.0",
   "description": "DevTools for your AI agents - see where your agent burns time, tokens and money.",
   "type": "module",
   "bin": {
-    "agentview": "./dist/index.js"
+    "agentxray": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -30,10 +30,10 @@
   "author": "Mert Eren Sahin",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mert7Eren/agentview.git"
+    "url": "git+https://github.com/Mert7Eren/agentxray.git"
   },
-  "homepage": "https://github.com/Mert7Eren/agentview#readme",
-  "bugs": "https://github.com/Mert7Eren/agentview/issues",
+  "homepage": "https://github.com/Mert7Eren/agentxray#readme",
+  "bugs": "https://github.com/Mert7Eren/agentxray/issues",
   "devDependencies": {
     "typescript": "^5.6.0",
     "@types/node": "^22.0.0"

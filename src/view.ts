@@ -21,7 +21,7 @@ function hhmmss(d: Date): string {
  */
 export function renderTimeline(session: Session, limit = 200): string {
   const lines: string[] = [
-    c.bold(`agentview timeline — ${session.sessionId ?? session.source}`),
+    c.bold(`agentxray timeline — ${session.sessionId ?? session.source}`),
     c.dim("time      who        what"),
     "",
   ];
