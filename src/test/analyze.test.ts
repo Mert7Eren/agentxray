@@ -23,12 +23,40 @@ test("counts tool calls and errors per tool", async () => {
   assert.equal(bash.errors, 3);
 });
 
-test("flags repeated identical calls as loop smell", async () => {
+test("flags identical calls repeated within a short window as loop smell", async () => {
   const stats = analyze(await parseClaudeCode(FIXTURE));
-  // `npm test` ran 3 times with identical input
+  // `npm test` ran 3 times within one minute
   assert.equal(stats.repeatedCalls.length, 1);
-  assert.equal(stats.repeatedCalls[0].count, 3);
+  assert.equal(stats.repeatedCalls[0].burstCount, 3);
   assert.equal(stats.repeatedCalls[0].name, "Bash");
+});
+
+test("does NOT flag identical calls spread over hours (normal iteration)", () => {
+  const events = [0, 1, 2, 3].map((h) => ({
+    kind: "assistant" as const,
+    timestamp: new Date(Date.UTC(2026, 0, 1, 9 + h, 0, 0)), // 1 hour apart
+    model: "claude-sonnet-5",
+    usage: null,
+    toolCalls: [{
+      id: `t${h}`,
+      name: "Edit",
+      inputPreview: "PLAN.md",
+      resultChars: 10,
+      isError: false,
+      timestamp: new Date(Date.UTC(2026, 0, 1, 9 + h, 0, 0)),
+    }],
+    textChars: 0,
+    hasThinking: false,
+  }));
+  const stats = analyze({ source: "x", sessionId: null, events, skippedLines: 0 });
+  assert.equal(stats.repeatedCalls.length, 0);
+});
+
+test("estimates cost from per-model pricing", async () => {
+  const stats = analyze(await parseClaudeCode(FIXTURE));
+  // fixture is all claude-sonnet-5: known price → positive cost, no unknowns
+  assert.ok(stats.cost.usd > 0);
+  assert.deepEqual(stats.cost.unknownModels, []);
 });
 
 test("computes session duration from timestamps", async () => {
