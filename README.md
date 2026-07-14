@@ -6,7 +6,7 @@
 
 Your coding agent worked for 20 minutes and you have no idea what happened in between. agentxray reads the session transcript and shows you: which tools ran, where they failed, where the agent got stuck in a loop, and what it all cost.
 
-![agentxray stats demo](docs/demo.svg)
+![agentxray stats demo](docs/demo.gif)
 
 ## Why
 
