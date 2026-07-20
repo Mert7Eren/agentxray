@@ -73,20 +73,19 @@ Four caveats, because a benchmark you can't trust is worse than no benchmark:
 
 ## Reproducing this
 
+One command, no clone:
+
 ```bash
-git clone https://github.com/mertdotdev/agentxray
-cd agentxray
-npm install && npm run build
-node scripts/benchmark.mjs
+npx agentxray benchmark
 ```
 
 It defaults to `~/.claude/projects`. Point it elsewhere with an argument, and add `--json` for machine-readable output:
 
 ```bash
-node scripts/benchmark.mjs /path/to/transcripts --json
+npx agentxray benchmark /path/to/transcripts --json
 ```
 
-The script prints aggregates only. It never writes anything, and never outputs file paths, prompts, or tool inputs — your transcripts stay on your machine.
+It prints aggregates only. It never writes anything, and never outputs file paths, prompts, or tool inputs — your transcripts stay on your machine. Read [`src/benchmark.ts`](../src/benchmark.ts) before running it if you'd rather check that claim than take it.
 
 Numbers will drift slightly between runs on an active machine, because Claude Code is appending to transcripts while you read this.
 

@@ -12,6 +12,8 @@ Usage:
     --json                             Machine-readable output
   agentxray view <transcript.jsonl>    Timeline of messages and tool calls
     --limit <n>                        Max lines (default 200)
+  agentxray benchmark [dir]            Aggregate findings across every transcript
+    --json                             Machine-readable output
   agentxray --version | --help
 
 Supported formats:
@@ -54,6 +56,14 @@ async function main(): Promise<number> {
       }
       console.log(renderTimeline(session, limit));
       return 0;
+    }
+    case "benchmark": {
+      const json = args.includes("--json");
+      const { runBenchmark, renderBenchmark, defaultTranscriptDir } = await import("./benchmark.js");
+      const root = args.find((a) => !a.startsWith("--")) ?? defaultTranscriptDir();
+      const result = await runBenchmark(root);
+      console.log(json ? JSON.stringify(result, null, 2) : renderBenchmark(result, root));
+      return result.scanned.sessionsAnalyzed > 0 ? 0 : 1;
     }
     case "--version":
     case "-v":

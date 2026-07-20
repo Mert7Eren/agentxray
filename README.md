@@ -10,7 +10,7 @@ Pointed at 55 real Claude Code sessions — 2,906 tool calls, 102.7 MB of transc
 
 ![1 in 7 tool calls failed or was a redundant repeat; 63.6% of sessions had a failed call; wall clock overstates agent time by 42x](docs/waste.svg)
 
-Every number above is reproducible on your own machine with `node scripts/benchmark.mjs`. Method, caveats and the full table: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
+Every number above is reproducible on your own machine with `npx agentxray benchmark`. Method, caveats and the full table: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
 
 ![agentxray stats demo](docs/demo.gif)
 

@@ -7,9 +7,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- `scripts/benchmark.mjs` — runs agentxray across a directory of transcripts and
-  prints aggregate findings. Prints aggregates only: no file paths, prompts or
-  tool inputs leave your machine.
+- `agentxray benchmark [dir]` — runs agentxray across every transcript in a
+  directory and prints aggregate findings, so the numbers in the README can be
+  checked rather than trusted. Aggregates only: no file paths, prompts or tool
+  inputs leave your machine. `--json` for machine-readable output.
 - `docs/BENCHMARK.md` — results over 55 real sessions and 2,906 tool calls,
   with the method and its caveats written out.
 - `SessionStats.activeMs` — time the agent actually spent working, defined as
