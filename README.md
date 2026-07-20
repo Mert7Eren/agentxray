@@ -8,11 +8,11 @@ Your coding agent worked for 20 minutes and you have no idea what happened in be
 
 Pointed at 56 real Claude Code sessions — 2,992 tool calls across 9 projects over 20 days — here is what it found:
 
-![1 in 7 tool calls failed or was a repeat; 62.5% of sessions had a failed call; wall clock overstates agent time by 41x](docs/waste.svg)
+![1 in 7 tool calls failed or was a repeat; 62.5% of sessions had a failed call; wall clock overstates agent time by 41x](https://raw.githubusercontent.com/mertdotdev/agentxray/main/docs/waste.svg)
 
-Every number above is reproducible on your own machine with `npx agentxray benchmark`. Method, caveats and the full table: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
+Every number above is reproducible on your own machine with `npx agentxray benchmark`. Method, caveats and the full table: **[docs/BENCHMARK.md](https://github.com/mertdotdev/agentxray/blob/main/docs/BENCHMARK.md)**.
 
-![agentxray stats demo](docs/demo.gif)
+![agentxray stats demo](https://raw.githubusercontent.com/mertdotdev/agentxray/main/docs/demo.gif)
 
 ## Why
 

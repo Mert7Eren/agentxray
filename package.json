@@ -1,13 +1,14 @@
 {
   "name": "agentxray",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DevTools for your AI agents - see where your agent burns time, tokens and money.",
   "type": "module",
   "bin": {
-    "agentxray": "./dist/index.js"
+    "agentxray": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/test"
   ],
   "engines": {
     "node": ">=18"
