@@ -36,25 +36,7 @@ async function* walk(dir) {
 /** Sessions below this are agent scratch runs, not real work — they'd skew the averages. */
 const MIN_EVENTS = 20;
 
-/**
- * A transcript can be resumed days later, so first-to-last wall clock badly
- * overstates how long the agent actually ran. Gaps longer than this are the
- * human being away, not the agent working, and are excluded.
- */
-const IDLE_GAP_MS = 5 * 60 * 1000;
-
-function activeMs(session) {
-  const ts = session.events
-    .map((e) => e.timestamp.getTime())
-    .filter((t) => t > 0)
-    .sort((a, b) => a - b);
-  let total = 0;
-  for (let i = 1; i < ts.length; i++) {
-    const gap = ts[i] - ts[i - 1];
-    if (gap <= IDLE_GAP_MS) total += gap;
-  }
-  return total;
-}
+// Active vs wall-clock time is computed by analyze() itself — see stats.activeMs.
 
 const agg = {
   filesSeen: 0,
@@ -100,7 +82,7 @@ for await (const file of walk(root)) {
   agg.bytes += (await stat(file)).size;
   agg.events += s.events;
   agg.assistantTurns += s.assistantTurns;
-  agg.durationMs += activeMs(session);
+  agg.durationMs += s.activeMs ?? 0;
   agg.wallClockMs += s.durationMs ?? 0;
   agg.skippedLines += s.skippedLines;
 

@@ -39,7 +39,11 @@ Failures are the more widespread problem: **almost two thirds of sessions contai
 
 A 42× gap. Transcripts get resumed days later, so first-to-last wall clock is nearly meaningless as a measure of agent work. The benchmark counts a gap as work only if it is under 5 minutes.
 
-This is worth flagging because agentxray's own `stats` command currently reports the wall-clock figure. Writing this benchmark is what surfaced it, and correcting `stats` to report active time is the next planned change to the tool.
+Writing this benchmark is what surfaced the problem: agentxray's own `stats` command was reporting the wall-clock figure and calling it session duration. **Fixed in v0.2.0** — `stats` now leads with active time and shows the span only when it differs:
+
+```
+session  2156 events, 1291 assistant turns, 6h 51m active (spanning 245h 18m)
+```
 
 ## Tokens and spend
 

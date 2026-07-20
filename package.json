@@ -1,6 +1,6 @@
 {
   "name": "agentxray",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DevTools for your AI agents - see where your agent burns time, tokens and money.",
   "type": "module",
   "bin": {

@@ -13,9 +13,25 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 function fmtDuration(ms: number | null): string {
   if (ms === null) return "unknown";
-  const min = Math.floor(ms / 60000);
+  const hr = Math.floor(ms / 3600000);
+  const min = Math.floor((ms % 3600000) / 60000);
   const sec = Math.round((ms % 60000) / 1000);
+  if (hr > 0) return `${hr}h ${min}m`;
   return min > 0 ? `${min}m ${sec}s` : `${sec}s`;
+}
+
+/**
+ * Report active time, not wall clock — a resumed transcript can span days while
+ * the agent worked for minutes. The span is only worth showing when it differs
+ * enough to be the thing the reader was about to misread.
+ */
+function fmtSessionTime(activeMs: number | null, durationMs: number | null): string {
+  if (activeMs === null) return fmtDuration(durationMs);
+  const active = `${fmtDuration(activeMs)} active`;
+  if (durationMs !== null && durationMs > activeMs * 1.5) {
+    return `${active} ${c.dim(`(spanning ${fmtDuration(durationMs)})`)}`;
+  }
+  return active;
 }
 
 export function renderStats(stats: SessionStats, source: string): string {
@@ -23,7 +39,7 @@ export function renderStats(stats: SessionStats, source: string): string {
   const lines: string[] = [
     c.bold(`agentxray stats — ${source}`),
     "",
-    `${c.bold("session")}  ${stats.events} events, ${stats.assistantTurns} assistant turns, ${fmtDuration(stats.durationMs)}`,
+    `${c.bold("session")}  ${stats.events} events, ${stats.assistantTurns} assistant turns, ${fmtSessionTime(stats.activeMs, stats.durationMs)}`,
     `${c.bold("models")}   ${Object.entries(stats.models).map(([m, n]) => `${m} (${n})`).join(", ") || "none"}`,
     "",
     c.bold("tokens"),

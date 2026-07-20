@@ -3,7 +3,7 @@ import { parseClaudeCode } from "./adapters/claude-code.js";
 import { analyze } from "./analyze.js";
 import { renderStats } from "./render.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 const HELP = `agentxray ${VERSION} — DevTools for your AI agents
 

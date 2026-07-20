@@ -63,3 +63,30 @@ test("computes session duration from timestamps", async () => {
   const stats = analyze(await parseClaudeCode(FIXTURE));
   assert.equal(stats.durationMs, 90_000); // 10:00:00 → 10:01:30
 });
+
+test("active time equals wall clock when the session never goes idle", async () => {
+  const stats = analyze(await parseClaudeCode(FIXTURE));
+  // Every gap in the fixture is well under the 5-minute idle threshold.
+  assert.equal(stats.activeMs, stats.durationMs);
+});
+
+test("active time excludes the gap when a transcript is resumed later", () => {
+  // Two minutes of work, a two-day break, then one more minute of work.
+  const at = (d: number, h: number, m: number) => new Date(Date.UTC(2026, 0, d, h, m, 0));
+  const stamps = [at(1, 9, 0), at(1, 9, 1), at(1, 9, 2), at(3, 14, 0), at(3, 14, 1)];
+  const events = stamps.map((timestamp, i) => ({
+    kind: "assistant" as const,
+    timestamp,
+    model: "claude-sonnet-5",
+    usage: null,
+    toolCalls: [],
+    textChars: i,
+    hasThinking: false,
+  }));
+
+  const stats = analyze({ source: "x", sessionId: null, events, skippedLines: 0 });
+
+  assert.equal(stats.activeMs, 3 * 60_000); // 2 min + 1 min of real work
+  assert.equal(stats.durationMs, (2 * 24 * 60 + 5 * 60 + 1) * 60_000); // ~53 hours spanned
+  assert.ok(stats.durationMs! / stats.activeMs! > 40); // the bug this metric fixes
+});
