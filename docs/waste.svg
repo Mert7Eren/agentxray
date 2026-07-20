@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 768 312" width="764" height="312" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+  <style>
+    .h  { font-size: 15px; font-weight: 700; fill: #8b949e; letter-spacing: .04em; }
+    .n  { font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+    .nl { font-size: 12.5px; fill: #8b949e; }
+    .cap{ font-size: 12px; fill: #6e7681; }
+    .red   { fill: #f85149; }
+    .amber { fill: #d29922; }
+    .teal  { fill: #2dd4bf; }
+    .grey  { fill: #6e7681; }
+  </style>
+
+  <!-- ROW 1 : tool calls -->
+  <text class="h" x="0" y="16">2,906 TOOL CALLS ACROSS 55 REAL SESSIONS</text>
+
+  <rect x="0" y="30" width="756" height="34" rx="4" fill="#30363d"/>
+  <!-- 164/2906 = 5.6% -> 42.7px ; 238/2906 = 8.2% -> 61.9px -->
+  <rect x="0" y="30" width="42.7" height="34" rx="4" fill="#f85149"/>
+  <rect x="42.7" y="30" width="61.9" height="34" fill="#d29922"/>
+
+  <text class="cap" x="0" y="82"><tspan class="red" font-weight="700">164 failed</tspan>  ·  <tspan class="amber" font-weight="700">238 repeated within 10 min</tspan>  ·  2,504 clean</text>
+
+  <text class="n red" x="0" y="140">1 in 7</text>
+  <text class="nl" x="0" y="160">calls failed or was a redundant repeat</text>
+
+  <text class="n amber" x="280" y="140">63.6%</text>
+  <text class="nl" x="280" y="160">of sessions had a failed call</text>
+
+  <text class="n teal" x="560" y="140">99.8%</text>
+  <text class="nl" x="560" y="160">cache hit — this part is healthy</text>
+
+  <line x1="0" y1="192" x2="756" y2="192" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ROW 2 : what averages hide -->
+  <text class="h" x="0" y="222">WHAT AVERAGES HIDE</text>
+
+  <text class="n grey" x="0" y="272">1,454 h</text>
+  <text class="nl" x="0" y="291">wall clock</text>
+
+  <text class="n teal" x="200" y="272">34.9 h</text>
+  <text class="nl" x="200" y="291">actually working — 42× less</text>
+
+  <text class="n grey" x="450" y="272">$0.55</text>
+  <text class="nl" x="450" y="291">median session</text>
+
+  <text class="n red" x="600" y="272">$382</text>
+  <text class="nl" x="600" y="291">one session — 692× that</text>
+</svg>
