@@ -6,9 +6,9 @@
 
 Your coding agent worked for 20 minutes and you have no idea what happened in between. agentxray reads the session transcript and shows you: which tools ran, where they failed, where the agent got stuck in a loop, and what it all cost.
 
-Pointed at 55 real Claude Code sessions — 2,906 tool calls, 102.7 MB of transcripts — here is what it found:
+Pointed at 56 real Claude Code sessions — 2,992 tool calls across 9 projects over 20 days — here is what it found:
 
-![1 in 7 tool calls failed or was a redundant repeat; 63.6% of sessions had a failed call; wall clock overstates agent time by 42x](docs/waste.svg)
+![1 in 7 tool calls failed or was a repeat; 62.5% of sessions had a failed call; wall clock overstates agent time by 41x](docs/waste.svg)
 
 Every number above is reproducible on your own machine with `npx agentxray benchmark`. Method, caveats and the full table: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
 

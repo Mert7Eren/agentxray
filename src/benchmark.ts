@@ -8,7 +8,7 @@
  * Aggregates only — no file path, prompt or tool input is printed or written.
  */
 import { readdir, stat } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import { homedir } from "node:os";
 import { parseClaudeCode } from "./adapters/claude-code.js";
 import { analyze } from "./analyze.js";
@@ -55,6 +55,12 @@ export interface BenchmarkResult {
     minEvents: number;
     megabytes: number;
     unparsedLines: number;
+    /** Distinct project directories the sessions came from. */
+    projects: number;
+    /** ISO dates of the earliest and latest event, or null if undated. */
+    firstSession: string | null;
+    lastSession: string | null;
+    spanDays: number | null;
   };
   volume: { events: number; assistantTurns: number; activeHours: number; wallClockHours: number; toolCalls: number };
   tokens: { input: number; output: number; cacheRead: number; cacheWrite: number };
@@ -83,7 +89,10 @@ export async function runBenchmark(root: string): Promise<BenchmarkResult> {
   const tokens = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   const perSessionCost: number[] = [];
   const unpriced = new Set<string>();
+  const projects = new Set<string>();
   let cost = 0;
+  let earliest = Infinity;
+  let latest = -Infinity;
 
   for await (const file of walk(root)) {
     files++;
@@ -102,6 +111,18 @@ export async function runBenchmark(root: string): Promise<BenchmarkResult> {
     const s = analyze(session);
     sessions++;
     bytes += (await stat(file)).size;
+
+    // Top-level folder under the transcript root is one project.
+    const rel = relative(root, file).split(sep)[0];
+    if (rel) projects.add(rel);
+
+    for (const e of session.events) {
+      const t = e.timestamp.getTime();
+      if (t > 0) {
+        if (t < earliest) earliest = t;
+        if (t > latest) latest = t;
+      }
+    }
     events += s.events;
     assistantTurns += s.assistantTurns;
     activeMs += s.activeMs ?? 0;
@@ -145,6 +166,12 @@ export async function runBenchmark(root: string): Promise<BenchmarkResult> {
       minEvents: MIN_EVENTS,
       megabytes: +(bytes / 1048576).toFixed(1),
       unparsedLines,
+      projects: projects.size,
+      firstSession: Number.isFinite(earliest) ? new Date(earliest).toISOString().slice(0, 10) : null,
+      lastSession: Number.isFinite(latest) ? new Date(latest).toISOString().slice(0, 10) : null,
+      spanDays: Number.isFinite(earliest) && Number.isFinite(latest)
+        ? Math.round((latest - earliest) / 86400000)
+        : null,
     },
     volume: {
       events,
@@ -184,9 +211,12 @@ export function renderBenchmark(r: BenchmarkResult, root: string): string {
 ${r.scanned.files} .jsonl file(s) scanned, ${n(r.scanned.skippedTooSmall)} under ${r.scanned.minEvents} events.
 Point it at a transcript directory: agentxray benchmark <dir>`;
   }
+  const span = r.scanned.firstSession && r.scanned.lastSession
+    ? `\n  spanning ${r.scanned.firstSession} → ${r.scanned.lastSession} (${n(r.scanned.spanDays ?? 0)} days) across ${n(r.scanned.projects)} projects`
+    : "";
   return `agentxray benchmark — ${root}
   ${n(r.scanned.sessionsAnalyzed)} sessions analyzed (${n(r.scanned.files)} files scanned, ${r.scanned.megabytes} MB)
-  skipped: ${n(r.scanned.skippedTooSmall)} under ${r.scanned.minEvents} events, ${n(r.scanned.skippedUnparseable)} unparseable
+  skipped: ${n(r.scanned.skippedTooSmall)} under ${r.scanned.minEvents} events, ${n(r.scanned.skippedUnparseable)} unparseable${span}
 
 volume
   events              ${n(r.volume.events)}

@@ -11,19 +11,19 @@
   </style>
 
   <!-- ROW 1 : tool calls -->
-  <text class="h" x="0" y="16">2,906 TOOL CALLS ACROSS 55 REAL SESSIONS</text>
+  <text class="h" x="0" y="16">2,992 TOOL CALLS · 56 SESSIONS · 9 PROJECTS · 20 DAYS</text>
 
   <rect x="0" y="30" width="756" height="34" rx="4" fill="#30363d"/>
-  <!-- 164/2906 = 5.6% -> 42.7px ; 238/2906 = 8.2% -> 61.9px -->
-  <rect x="0" y="30" width="42.7" height="34" rx="4" fill="#f85149"/>
-  <rect x="42.7" y="30" width="61.9" height="34" fill="#d29922"/>
+  <!-- 168/2992 = 5.6% -> 42.4px ; 246/2992 = 8.2% -> 62.2px -->
+  <rect x="0" y="30" width="42.4" height="34" rx="4" fill="#f85149"/>
+  <rect x="42.4" y="30" width="62.2" height="34" fill="#d29922"/>
 
-  <text class="cap" x="0" y="82"><tspan class="red" font-weight="700">164 failed</tspan>  ·  <tspan class="amber" font-weight="700">238 repeated within 10 min</tspan>  ·  2,504 clean</text>
+  <text class="cap" x="0" y="82"><tspan class="red" font-weight="700">168 failed</tspan>  ·  <tspan class="amber" font-weight="700">246 repeated within 10 min</tspan>  ·  2,578 clean</text>
 
   <text class="n red" x="0" y="140">1 in 7</text>
   <text class="nl" x="0" y="160">calls failed or was a redundant repeat</text>
 
-  <text class="n amber" x="280" y="140">63.6%</text>
+  <text class="n amber" x="280" y="140">62.5%</text>
   <text class="nl" x="280" y="160">of sessions had a failed call</text>
 
   <text class="n teal" x="560" y="140">99.8%</text>
@@ -34,15 +34,15 @@
   <!-- ROW 2 : what averages hide -->
   <text class="h" x="0" y="222">WHAT AVERAGES HIDE</text>
 
-  <text class="n grey" x="0" y="272">1,454 h</text>
+  <text class="n grey" x="0" y="272">1,455 h</text>
   <text class="nl" x="0" y="291">wall clock</text>
 
-  <text class="n teal" x="200" y="272">34.9 h</text>
-  <text class="nl" x="200" y="291">actually working — 42× less</text>
+  <text class="n teal" x="200" y="272">35.6 h</text>
+  <text class="nl" x="200" y="291">actually working — 41× less</text>
 
-  <text class="n grey" x="450" y="272">$0.55</text>
+  <text class="n grey" x="450" y="272">$0.56</text>
   <text class="nl" x="450" y="291">median session</text>
 
-  <text class="n red" x="600" y="272">$382</text>
-  <text class="nl" x="600" y="291">one session — 692× that</text>
+  <text class="n red" x="600" y="272">$398</text>
+  <text class="nl" x="600" y="291">one session — 705× that</text>
 </svg>
