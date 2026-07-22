@@ -6,6 +6,10 @@
 
 Your coding agent worked for 20 minutes and you have no idea what happened in between. agentxray reads the session transcript and shows you: which tools ran, where they failed, where the agent got stuck in a loop, and what it all cost.
 
+![agentxray session x-ray: 809 tool calls, 8h active, 33% wasted, 100% cache hit — with a call-by-call timeline strip and per-tool breakdown](https://raw.githubusercontent.com/mertdotdev/agentxray/main/docs/xray-hero.svg)
+
+That is one real 8-hour session. A third of its 809 tool calls were failures or repeats — including a tool that failed 22 times out of 72. `agentxray report` writes that view as a single self-contained HTML file you can open or attach to a PR.
+
 Pointed at 56 real Claude Code sessions — 2,992 tool calls across 9 projects over 20 days — here is what it found:
 
 ![1 in 7 tool calls failed or was a repeat; 62.5% of sessions had a failed call; wall clock overstates agent time by 41x](https://raw.githubusercontent.com/mertdotdev/agentxray/main/docs/waste.svg)
