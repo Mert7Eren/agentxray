@@ -14,6 +14,20 @@ Every number above is reproducible on your own machine with `npx agentxray bench
 
 ![agentxray stats demo](https://raw.githubusercontent.com/mertdotdev/agentxray/main/docs/demo.gif)
 
+## Run it inside your agent (MCP)
+
+agentxray also runs as an MCP server, so Claude Code, Cursor, or any MCP client can inspect the *current* session instead of a human running the CLI afterward.
+
+```json
+{
+  "mcpServers": {
+    "agentxray": { "command": "npx", "args": ["agentxray", "mcp"] }
+  }
+}
+```
+
+Then just ask the agent: *"how much did this session waste?"* — it calls `find_waste` and reads the transcript that's still open. Three tools are exposed: `analyze_session`, `find_waste`, `generate_report`. All default to the most recently modified transcript on the machine if you don't name one.
+
 ## Why
 
 AI agents are black boxes. You give Claude Code a task, it runs hundreds of tool calls, and all you see is the final answer. When something goes wrong — a task that took 3× longer than it should, a bill that surprised you — the evidence is buried in a JSONL file nobody wants to read. agentxray is the window into that box, the way browser DevTools is a window into a webpage.
@@ -58,6 +72,14 @@ tools
 
 That warning section is the point: the same test command running 8 times in 10 minutes means the agent was stuck. Now you know where.
 
+## Session x-ray
+
+`agentxray report session.jsonl` writes a single self-contained HTML file — no server, no network — with a call-by-call timeline strip (color-coded clean/repeated/failed), a tool breakdown, and the loop bursts. Open it in a browser or attach it to a PR as the receipt for "the agent got stuck here."
+
+```bash
+agentxray report session.jsonl -o report.html
+```
+
 ## What it detects
 
 | Signal | What it means |
@@ -76,7 +98,7 @@ That warning section is the point: the same test command running 8 times in 10 m
 
 Transcripts are parsed into a normalized event model (streaming, tolerant of unknown line types — unparseable lines are counted and reported, never silently dropped). Everything downstream — stats, timeline, loop detection — only sees that model, so new formats are one adapter away.
 
-Zero runtime dependencies. Your transcripts never leave your machine.
+Two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`), needed only for the `mcp` command. Your transcripts never leave your machine — every tool call, `stats`, `report`, and MCP response is computed locally.
 
 ## License
 

@@ -3,6 +3,26 @@
 All notable changes to this project are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-07-22
+
+### Added
+
+- `agentxray mcp` — runs agentxray as an MCP server (stdio) so Claude Code,
+  Cursor, or any MCP client can inspect the session that's still open,
+  instead of a human running the CLI afterward. Three tools: `analyze_session`,
+  `find_waste`, `generate_report`. All default to the most recently modified
+  transcript on the machine when no path is given.
+- `agentxray report <transcript.jsonl>` — writes a self-contained interactive
+  HTML "x-ray" of a session: a call-by-call timeline strip (clean/repeated/
+  failed, color-coded), a tool breakdown, and loop bursts. No server, no
+  network, one file.
+
+### Changed
+
+- Two runtime dependencies added (`@modelcontextprotocol/sdk`, `zod`), needed
+  only for `mcp`. `stats`, `view`, `report` and `benchmark` remain dependency-free
+  at the code-path level.
+
 ## [0.2.1] — 2026-07-20
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "agentxray",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "DevTools for your AI agents - see where your agent burns time, tokens and money.",
   "type": "module",
   "bin": {
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test dist/test/parser.test.js dist/test/analyze.test.js"
+    "test": "npm run build && node --test dist/test/parser.test.js dist/test/analyze.test.js dist/test/report.test.js"
   },
   "keywords": [
     "ai",
@@ -36,7 +36,11 @@
   "homepage": "https://github.com/mertdotdev/agentxray#readme",
   "bugs": "https://github.com/mertdotdev/agentxray/issues",
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
   }
 }
